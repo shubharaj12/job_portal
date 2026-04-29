@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom';
+export default function Navbar(){return <nav className='sticky top-0 z-50 glass border-b border-white/10'><div className='max-w-7xl mx-auto px-4 py-3 flex justify-between'><Link to='/' className='text-xl font-bold text-white'>Leapfrog</Link><div className='space-x-4 text-slate-200'><Link to='/jobs'>Jobs</Link><Link to='/pricing'>Pricing</Link><Link to='/login'>Login</Link></div></div></nav>}
