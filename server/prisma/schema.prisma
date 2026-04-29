@@ -1,0 +1,30 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql" url = env("DATABASE_URL") }
+
+enum Role { user recruiter admin }
+model User {
+  id String @id @default(uuid())
+  email String @unique
+  password String
+  role Role @default(user)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  profile Profile?
+  company Company?
+  applications Application[]
+  savedJobs SavedJob[]
+  notifications Notification[]
+  sentMessages Message[] @relation("sender")
+  receivedMessages Message[] @relation("receiver")
+  subscriptions Subscription[]
+}
+model Profile { id String @id @default(uuid()) userId String @unique fullName String? location String? bio String? skills String[] resumeUrl String? avatarUrl String? user User @relation(fields:[userId],references:[id]) }
+model Company { id String @id @default(uuid()) ownerId String @unique name String description String? website String? logoUrl String? approved Boolean @default(false) owner User @relation(fields:[ownerId],references:[id]) jobs Job[] }
+model Job { id String @id @default(uuid()) companyId String title String description String location String category String salaryMin Int? salaryMax Int? type String experience String expiresAt DateTime? createdAt DateTime @default(now()) updatedAt DateTime @updatedAt company Company @relation(fields:[companyId],references:[id]) applications Application[] savedBy SavedJob[] @@index([location,category,type]) }
+model Application { id String @id @default(uuid()) jobId String userId String status String @default("pending") createdAt DateTime @default(now()) job Job @relation(fields:[jobId],references:[id]) user User @relation(fields:[userId],references:[id]) @@unique([jobId,userId]) }
+model SavedJob { id String @id @default(uuid()) jobId String userId String createdAt DateTime @default(now()) job Job @relation(fields:[jobId],references:[id]) user User @relation(fields:[userId],references:[id]) @@unique([jobId,userId]) }
+model Subscription { id String @id @default(uuid()) userId String planId String status String createdAt DateTime @default(now()) user User @relation(fields:[userId],references:[id]) plan Plan @relation(fields:[planId],references:[id]) }
+model Plan { id String @id @default(uuid()) name String @unique price Float features String[] subscriptions Subscription[] }
+model Notification { id String @id @default(uuid()) userId String title String message String read Boolean @default(false) createdAt DateTime @default(now()) user User @relation(fields:[userId],references:[id]) }
+model Message { id String @id @default(uuid()) senderId String receiverId String body String createdAt DateTime @default(now()) sender User @relation("sender",fields:[senderId],references:[id]) receiver User @relation("receiver",fields:[receiverId],references:[id]) }
+model Analytics { id String @id @default(uuid()) metric String value Float recordedAt DateTime @default(now()) @@index([metric,recordedAt]) }

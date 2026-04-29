@@ -1,0 +1,1 @@
+export default function Footer(){return <footer className='bg-slate-900 text-slate-300 py-10 mt-16'><div className='max-w-7xl mx-auto grid md:grid-cols-4 gap-6 px-4'><div><h4 className='text-white font-semibold'>Leapfrog</h4><p>Premium job portal.</p></div><div>Product</div><div>Company</div><div>Support</div></div></footer>}
